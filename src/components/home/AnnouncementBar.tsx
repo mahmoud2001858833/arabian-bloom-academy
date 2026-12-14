@@ -35,33 +35,11 @@ const AnnouncementBar = () => {
   if (!active || !displayText) return null;
 
   return (
-    <div className="bg-gradient-to-r from-red-600 via-red-500 to-red-600 text-white py-3 overflow-hidden relative z-50 shadow-lg shadow-red-500/20">
-      {/* Subtle pattern overlay */}
-      <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.1) 10px, rgba(255,255,255,0.1) 20px)' }} />
-      
-      <div className="animate-marquee whitespace-nowrap flex items-center relative">
-        {[...Array(6)].map((_, i) => (
-          <span key={i} className="inline-flex items-center gap-3 mx-12 text-base font-bold tracking-wide">
-            <span className="text-yellow-300 text-lg">✦</span>
-            <span className="drop-shadow-sm">{displayText}</span>
-            <span className="text-yellow-300 text-lg">✦</span>
-          </span>
-        ))}
-      </div>
-      
-      {/* Edge fading */}
-      <div className="absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-red-600 to-transparent z-10" />
-      <div className="absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-red-600 to-transparent z-10" />
-      
-      <style>{`
-        @keyframes marquee {
-          0% { transform: translateX(0%); }
-          100% { transform: translateX(-50%); }
-        }
-        .animate-marquee {
-          animation: marquee 25s linear infinite;
-        }
-      `}</style>
+    <div className="bg-sidebar text-sidebar-foreground px-4 py-3 relative shadow-sm">
+      <p className="max-w-4xl mx-auto text-center text-sm sm:text-base font-bold leading-relaxed break-words">
+        <span className="text-sidebar-primary me-2" aria-hidden="true">۞</span>
+        {displayText}
+      </p>
     </div>
   );
 };

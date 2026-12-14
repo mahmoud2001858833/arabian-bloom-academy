@@ -51,7 +51,7 @@ const FeaturedCourses = () => {
           </div>
           <h2 className="text-4xl md:text-5xl lg:text-6xl font-black mb-8">
             {t('home.startJourneyWith')}{' '}
-            <span className="text-accent" style={{ textShadow: '0 0 30px rgba(212, 175, 55, 0.3)' }}>
+            <span className="text-primary">
               {t('home.arabic')}
             </span>
           </h2>
@@ -103,7 +103,7 @@ const FeaturedCourses = () => {
             
             <h3 className="text-3xl md:text-4xl lg:text-5xl font-black mb-6">
               {t('home.readyToStart')}{' '}
-              <span className="text-accent">{t('home.learningJourney')}</span>؟
+              <span className="text-primary">{t('home.learningJourney')}</span>؟
             </h3>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto leading-relaxed">
               {t('home.joinThousands')}

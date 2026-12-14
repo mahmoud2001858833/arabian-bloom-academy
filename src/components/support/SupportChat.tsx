@@ -136,17 +136,16 @@ const SupportChat = () => {
   return (
     <>
       {/* Floating Button - above AIGuide */}
-      <motion.button
+      <Button
+        size="icon-lg"
         onClick={() => setIsOpen(true)}
-        className="fixed bottom-24 left-6 z-50 w-14 h-14 bg-emerald-500 rounded-full shadow-lg shadow-emerald-500/30 flex items-center justify-center text-white hover:scale-110 transition-transform"
-        whileHover={{ scale: 1.1 }}
-        whileTap={{ scale: 0.95 }}
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
+        className="floating-control floating-support fixed z-40 rounded-full bg-primary text-primary-foreground hover:bg-primary/90 shadow-lg"
         title={t('support.contactSupport')}
+        aria-label={t('support.contactSupport')}
+        aria-expanded={isOpen}
       >
-        <Headphones className="h-6 w-6" />
-      </motion.button>
+        <Headphones className="h-5 w-5" />
+      </Button>
 
       {/* Chat Window */}
       <AnimatePresence>
@@ -155,7 +154,7 @@ const SupportChat = () => {
             initial={{ opacity: 0, scale: 0.9, y: 20 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="fixed bottom-44 left-6 z-50 w-[360px] h-[500px] bg-background/95 backdrop-blur-xl border border-emerald-500/20 rounded-3xl shadow-2xl shadow-emerald-500/20 flex flex-col overflow-hidden"
+            className="floating-chat fixed z-50 bg-background/95 backdrop-blur-xl border border-emerald-500/20 rounded-3xl shadow-2xl shadow-emerald-500/20 flex flex-col overflow-hidden"
           >
             {/* Header */}
             <div className="p-4 bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex items-center justify-between">
@@ -172,6 +171,7 @@ const SupportChat = () => {
                 variant="ghost"
                 size="icon"
                 onClick={() => setIsOpen(false)}
+                aria-label="Close chat"
                 className="text-white hover:bg-white/20"
               >
                 <X className="h-5 w-5" />

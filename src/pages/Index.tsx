@@ -49,7 +49,7 @@ const Index = () => {
             <AnnouncementBar />
           </div>
         )}
-        <main className="flex-1">
+        <main className={`flex-1 ${hasAnnouncement ? '' : 'pt-24'}`}>
           <HeroSection />
           <FeaturedCourses />
           <ReviewsSection />

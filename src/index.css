@@ -485,3 +485,38 @@
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(270 70% 40%);
 }
+
+/* Reserve a left-side lane for floating tools, including safe-area insets. */
+body:has(.floating-control) {
+  padding-bottom: calc(7.5rem + env(safe-area-inset-bottom, 0px));
+}
+body:has(.floating-control) main,
+body:has(.floating-control) footer {
+  padding-left: calc(3.75rem + env(safe-area-inset-left, 0px));
+}
+.floating-control {
+  left: calc(0.5rem + env(safe-area-inset-left, 0px));
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.floating-guide {
+  bottom: calc(0.5rem + env(safe-area-inset-bottom, 0px));
+}
+.floating-support {
+  bottom: calc(3.75rem + env(safe-area-inset-bottom, 0px));
+  background: hsl(var(--secondary-foreground));
+  color: hsl(var(--background));
+}
+.floating-support:hover {
+  background: hsl(var(--primary));
+  color: hsl(var(--primary-foreground));
+}
+.floating-chat {
+  left: calc(0.5rem + env(safe-area-inset-left, 0px));
+  bottom: calc(7rem + env(safe-area-inset-bottom, 0px));
+  width: min(360px, calc(100vw - 1rem - env(safe-area-inset-left, 0px)));
+  height: min(500px, calc(100dvh - 8rem - env(safe-area-inset-bottom, 0px)));
+}
+@media (prefers-reduced-motion: reduce) {
+  .floating-control { transition: none; }
+}
